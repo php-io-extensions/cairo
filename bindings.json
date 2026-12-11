@@ -1,0 +1,15 @@
+{
+  "symbols": {},
+  "glue": {},
+  "sites": {
+    "cairo-null-handle": {"kind": "refusal", "outcome": 1, "probe": "tests/Probes/NullHandleTest.php"},
+    "cairo-region-nth": {"kind": "refusal", "outcome": 1, "probe": "tests/Probes/RegionNthTest.php"},
+    "cairo-group-content": {"kind": "refusal", "outcome": 1, "probe": "tests/Probes/AssertTest.php"},
+    "cairo-device-scale": {"kind": "refusal", "outcome": 1, "probe": "tests/Probes/AssertTest.php"},
+    "cairo-device-release": {"kind": "refusal", "outcome": 1, "probe": "tests/Probes/AssertTest.php"},
+    "cairo-ft-unlock": {"kind": "refusal", "outcome": 1, "probe": "tests/Probes/AssertTest.php"},
+    "cairo-font-face-nil": {"kind": "refusal", "outcome": 1, "probe": "tests/Probes/AssertTest.php"}
+  },
+  "helpers": {"marshal": ["list_struct"], "translate": []},
+  "typemap": {}
+}

@@ -1,0 +1,59 @@
+{
+    "name": "php-io-extensions/cairo",
+    "type": "php-ext",
+    "description": "1:1 PHP bindings of cairo 1.18.6, with cairo and pixman 0.46.4 compiled into the extension",
+    "keywords": [
+        "cairo",
+        "pixman",
+        "2d",
+        "graphics",
+        "vector",
+        "pdf",
+        "svg",
+        "php-ext"
+    ],
+    "license": "MIT AND (LGPL-2.1-only OR MPL-1.1)",
+    "authors": [
+        {
+            "name": "Project Saturn Studios, LLC",
+            "email": "info@projectsaturnstudios.com"
+        }
+    ],
+    "require": {
+        "php": ">=8.4"
+    },
+    "require-dev": {
+        "pestphp/pest": "^4.0",
+        "ext-posi": "*"
+    },
+    "suggest": {
+        "ext-posi": "Only for the test suite: the drawing tests keep the pixel arrays cairo's C tests draw from in memory it allocates. The package itself does not use it."
+    },
+    "config": {
+        "allow-plugins": {
+            "pestphp/pest-plugin": true
+        }
+    },
+    "extra": {
+        "branch-alias": {
+            "dev-main": "0.11.x-dev"
+        }
+    },
+    "php-ext": {
+        "extension-name": "cairo",
+        "priority": 30,
+        "support-zts": true,
+        "support-nts": true,
+        "os-families": [
+            "linux",
+            "darwin"
+        ],
+        "configure-options": [
+            {
+                "name": "enable-cairo",
+                "description": "Enable the cairo 1.18.6 bindings",
+                "needs-value": false
+            }
+        ]
+    }
+}

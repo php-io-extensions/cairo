@@ -1,0 +1,10 @@
+cairo_tag_begin:tag_name
+cairo_tag_end:tag_name
+cairo_surface_set_mime_data:mime_type
+cairo_surface_get_mime_data:mime_type
+cairo_surface_write_to_png:filename
+cairo_surface_supports_mime_type:mime_type
+cairo_image_surface_create_from_png:filename
+cairo_pdf_surface_add_outline:utf8
+cairo_pdf_surface_add_outline:link_attribs
+cairo_script_write_comment:comment

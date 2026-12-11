@@ -1,0 +1,75 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  build:
+    name: PHP ${{ matrix.php }} ${{ matrix.ts }} on ${{ matrix.os }}
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-24.04, macos-15]
+        php: ['8.4', '8.5']
+        ts: [nts, zts]
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Check out ext-posi
+        # Test-only: the drawing tests keep the pixel arrays cairo's C tests draw from in memory ext-posi
+        # allocates. The package does not use it.
+        uses: actions/checkout@v4
+        with:
+          repository: php-io-extensions/posi
+          path: posi
+
+      - name: Set up PHP
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: ${{ matrix.php }}
+          tools: composer
+        env:
+          phpts: ${{ matrix.ts == 'zts' && 'ts' || 'nts' }}
+
+      - name: System libraries
+        # cairo's fonts, PNG and PDF/PostScript code link the system FreeType, fontconfig, libpng and zlib.
+        run: |
+          if [ "$RUNNER_OS" = "Linux" ]; then
+            sudo apt-get update
+            sudo apt-get install -y pkg-config libfreetype-dev libfontconfig-dev libpng-dev zlib1g-dev
+          else
+            brew install pkg-config freetype fontconfig libpng
+          fi
+
+      - name: Build ext-posi
+        working-directory: posi
+        run: |
+          phpize
+          ./configure --enable-posi
+          make -j"$(nproc 2>/dev/null || sysctl -n hw.ncpu)"
+
+      - name: Build
+        # cairo 1.18.6 and pixman 0.46.4 are vendored under lib/ and compiled into the module.
+        run: |
+          phpize
+          ./configure --enable-cairo
+          make -j"$(nproc 2>/dev/null || sysctl -n hw.ncpu)"
+
+      - name: Load
+        run: |
+          php -n -d extension="$PWD/modules/cairo.so" -r 'exit(extension_loaded("cairo") ? 0 : 1);'
+          php -n -d extension="$PWD/modules/cairo.so" --ri cairo
+
+      - name: Test
+        # The module is enabled through an extra ini scan directory, which every PHP process the
+        # suite starts inherits, rather than a -d flag only the parent sees.
+        run: |
+          composer install --no-interaction --no-progress
+          mkdir -p "$RUNNER_TEMP/php-ini"
+          echo "extension=$PWD/modules/cairo.so" > "$RUNNER_TEMP/php-ini/cairo.ini"
+          echo "extension=$PWD/posi/modules/posi.so" > "$RUNNER_TEMP/php-ini/posi.ini"
+          PHP_INI_SCAN_DIR=":$RUNNER_TEMP/php-ini" php -d memory_limit=128M vendor/bin/pest --ci

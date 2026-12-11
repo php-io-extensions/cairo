@@ -1,0 +1,6 @@
+/* ext-cairo exports its module entry only: cairo and pixman stay local,
+   so a system libcairo or libpixman loaded by another extension can never take over the binding's calls. */
+{
+  global: get_module;
+  local: *;
+};
