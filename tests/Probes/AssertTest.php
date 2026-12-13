@@ -30,6 +30,7 @@ dataset('asserting calls', [
     PHP, 'ValueError: cairo_device_release(): Argument #1 ($device) is not acquired: every cairo_device_acquire() on it has been released', CT_SIGABRT],
     'cairo-ft-unlock' => ['cairo-ft-unlock', <<<'PHP'
         $cr = cairo_create(cairo_image_surface_create(CAIRO_FORMAT_ARGB32, 4, 4));
+        cairo_set_font_face($cr, cairo_ft_font_face_create_for_pattern(FcNameParse('sans')->pointer()));
         $font = cairo_get_scaled_font($cr);
         if (cairo_scaled_font_get_type($font) !== CAIRO_FONT_TYPE_FT) {
             return 'not a FreeType font';

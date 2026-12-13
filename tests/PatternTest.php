@@ -97,4 +97,4 @@ it('keeps the ink of a recording painted through a huge pattern matrix non-empty
         ->and($w)->toBeGreaterThan(0.0)
         ->and($h)->toBeGreaterThan(0.0);
     cairo_surface_destroy($recording);
-});
+})->skip(fn (): bool => cairo_version() < 11806, 'cairo 1.18.0 and 1.18.4 record no ink under this matrix; 1.18.6 keeps it');

@@ -5,7 +5,7 @@
 // of the bound headers. Prints a JSON report of the functions it left to tools/hand/.
 // stubs/cairo_types.stub.php (classes and constants) is kept by hand.
 //
-// Usage, from the repository root: php tools/generate.php lib/cairo/src <scratch dir for the parts> .
+// Usage, from the repository root: php tools/generate.php "$(pkg-config --variable=includedir cairo)/cairo" <scratch dir for the parts> .
 // then: php <php-src>/build/gen_stub.php stubs/
 
 [$_, $src, $outdir] = $argv;

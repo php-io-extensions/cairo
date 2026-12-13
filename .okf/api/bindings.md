@@ -10,7 +10,7 @@ generated: { by: claude-opus/5.5, at: 2026-12-11T03:14:58Z }
 
 # Bindings
 
-- All 394 public functions of `cairo.h`, `cairo-pdf.h`, `cairo-ps.h`, `cairo-svg.h`, `cairo-script.h`, `cairo-tee.h` and `cairo-ft.h` (`lib/cairo/src/`), C names, C parameter order. 102 are hand-written (`tools/hand/`), 292 written out by `tools/generate.php`.
+- All 394 public functions of `cairo.h`, `cairo-pdf.h`, `cairo-ps.h`, `cairo-svg.h`, `cairo-script.h`, `cairo-tee.h` and `cairo-ft.h` (the system's, `pkg-config --variable=includedir cairo`), C names, C parameter order. 102 are hand-written (`tools/hand/`), 292 written out by `tools/generate.php`.
 - Handles (one cairo reference each, `pointer()`, `fromPointer()`): `cairo_t`, `cairo_surface_t`, `cairo_device_t`, `cairo_pattern_t`, `cairo_font_face_t`, `cairo_scaled_font_t`, `cairo_region_t`, `cairo_font_options_t` (owns its options when `_create()` or `_copy()` made it). Getters take a reference of their own; `*_destroy()` leaves the handle holding NULL.
 - Structs copied in and out: `cairo_matrix_t`, `cairo_rectangle_t`, `cairo_rectangle_int_t`, `cairo_glyph_t`, `cairo_text_cluster_t`, `cairo_text_extents_t`, `cairo_font_extents_t`. `cairo_path_t` and `cairo_rectangle_list_t` also keep cairo's native object until their `*_destroy()`. `cairo_path_data_t` carries both union views. `cairo_user_data_key_t`: the object is the key.
 - Constants: every enum value and `#define` of the seven headers, `@cvalue`.

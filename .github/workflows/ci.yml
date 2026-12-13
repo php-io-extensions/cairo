@@ -36,13 +36,13 @@ jobs:
           phpts: ${{ matrix.ts == 'zts' && 'ts' || 'nts' }}
 
       - name: System libraries
-        # cairo's fonts, PNG and PDF/PostScript code link the system FreeType, fontconfig, libpng and zlib.
+        # The module links the system's cairo, 1.18.0 or newer.
         run: |
           if [ "$RUNNER_OS" = "Linux" ]; then
             sudo apt-get update
-            sudo apt-get install -y pkg-config libfreetype-dev libfontconfig-dev libpng-dev zlib1g-dev
+            sudo apt-get install -y pkg-config libcairo2-dev
           else
-            brew install pkg-config freetype fontconfig libpng
+            brew install pkg-config cairo
           fi
 
       - name: Build ext-posi
@@ -53,7 +53,6 @@ jobs:
           make -j"$(nproc 2>/dev/null || sysctl -n hw.ncpu)"
 
       - name: Build
-        # cairo 1.18.6 and pixman 0.46.4 are vendored under lib/ and compiled into the module.
         run: |
           phpize
           ./configure --enable-cairo

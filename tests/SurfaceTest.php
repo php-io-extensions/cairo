@@ -61,7 +61,7 @@ it('fails a PNG stream that ends inside its header with a PNG error', function (
     $surface = cairo_image_surface_create_from_png_stream($read, null);
     expect(cairo_surface_status($surface))->toBe(CAIRO_STATUS_PNG_ERROR);
     cairo_surface_destroy($surface);
-});
+})->skip(fn (): bool => cairo_version() < 11804, 'cairo 1.18.0 answers this short stream with CAIRO_STATUS_NO_MEMORY; 1.18.4 and later answer the PNG error');
 
 it('round-trips an ARGB32 and an RGB24 pixel through a PNG file', function (): void {
     $file = ct_scratch().'/png.out.png';

@@ -77,9 +77,10 @@ function ct_toy(cairo_font_face_t $face): array
 }
 
 it('makes toy font faces, and nil faces with the default family for bad arguments', function (): void {
-    // The FreeType font backend is the default on both platforms the extension builds for: its family is "".
-    $default = '';
+    // cairo's default family is its toy backend's (cairoint.h, CAIRO_FONT_FAMILY_DEFAULT): "Helvetica" where it has
+    // Quartz fonts, as the Mac's does, and "" where FreeType is the toy backend.
     $cr = ct_context(0, 0, CAIRO_FORMAT_RGB24);
+    $default = cairo_scaled_font_get_type(cairo_get_scaled_font($cr)) === CAIRO_FONT_TYPE_QUARTZ ? 'Helvetica' : '';
 
     $face = cairo_font_face_reference(cairo_get_font_face($cr));
     [$type, $family, $slant, $weight, $status] = ct_toy($face);

@@ -11,14 +11,18 @@ function ct_script_device(): cairo_device_t
     return cairo_script_create_for_stream(static fn (mixed $closure, string $data, int $length): int => CAIRO_STATUS_SUCCESS, null);
 }
 
-/** A FreeType scaled font of the toy face at $size. */
+/**
+ * A FreeType scaled font at $size, on a face cairo makes from a fontconfig pattern ext-fontconfig parses and hands
+ * over by address. A toy face is FreeType only where cairo has no Quartz fonts: on the Mac it is a Quartz font.
+ */
 function ct_ft_font(float $size): cairo_scaled_font_t
 {
     $matrix = new cairo_matrix_t();
     cairo_matrix_init_scale($matrix, $size, $size);
     $ctm = new cairo_matrix_t();
     cairo_matrix_init_identity($ctm);
-    $font = cairo_scaled_font_create(cairo_toy_font_face_create('sans', CAIRO_FONT_SLANT_NORMAL, CAIRO_FONT_WEIGHT_NORMAL), $matrix, $ctm, cairo_font_options_create());
+    $face = cairo_ft_font_face_create_for_pattern(FcNameParse('sans')->pointer());
+    $font = cairo_scaled_font_create($face, $matrix, $ctm, cairo_font_options_create());
     expect(cairo_scaled_font_get_type($font))->toBe(CAIRO_FONT_TYPE_FT);
 
     return $font;
@@ -93,7 +97,7 @@ it('keeps a locked FT_Face when PHP drops the scaled font that locked it', funct
             $ctm = new cairo_matrix_t();
             cairo_matrix_init_identity($ctm);
 
-            return cairo_scaled_font_create(cairo_toy_font_face_create('sans', 0, 0), $matrix, $ctm, cairo_font_options_create());
+            return cairo_scaled_font_create(cairo_ft_font_face_create_for_pattern(FcNameParse('sans')->pointer()), $matrix, $ctm, cairo_font_options_create());
         };
         $locked = $font(10);
         $face = cairo_ft_scaled_font_lock_face($locked);

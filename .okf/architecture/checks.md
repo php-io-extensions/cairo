@@ -1,7 +1,7 @@
 ---
 type: Architecture
 title: Safety checks
-description: What ext-cairo refuses before cairo 1.18.6 runs, and how PHP values cairo holds are kept safe.
+description: What ext-cairo refuses before the system cairo runs, and how PHP values cairo holds are kept safe.
 resource: src/runtime.c
 tags: [cairo, security]
 status: draft
@@ -19,4 +19,3 @@ generated: { by: claude-opus/5.5, at: 2026-12-11T03:14:58Z }
 - Filenames (`write_to_png`, `create_from_png`, pdf/ps/svg `surface_create`, `script_create`): `Z_PARAM_PATH_STR` and `php_check_open_basedir`; refused, NULL or `CAIRO_STATUS_WRITE_ERROR`.
 - Records (`phpcairo_rec`, `src/runtime.h`): callables, user data, closures and mime bytes cairo holds. Values are called and released only on the owner PHP thread; frees on other threads are handed back; request end marks every live record dead.
 - Not refusals: list elements of the wrong class (`list_struct`, a TypeError while marshalling), and the binding's own copies running out of memory.
-- Only `get_module` is exported (`src/cairo.map` on Linux).

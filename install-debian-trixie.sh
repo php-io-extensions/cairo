@@ -56,8 +56,8 @@ clean_build_tree() {
         used_sudo=1
     done
 
-    # Objects land beside their sources: the binding's in src/, cairo's and pixman's under lib/.
-    local objdirs=("${SCRIPT_DIR}/src" "${SCRIPT_DIR}/lib/cairo/src" "${SCRIPT_DIR}/lib/pixman/pixman")
+    # Objects land beside their sources, in src/.
+    local objdirs=("${SCRIPT_DIR}/src")
 
     for item in "${objdirs[@]}"; do
         if ! rm -rf "${item}/.libs" 2>/dev/null; then
@@ -94,9 +94,9 @@ PHP_VER_ID="$(php -r 'echo PHP_VERSION_ID;')"
 
 command -v cc >/dev/null 2>&1 || die "cc not found — install: apt install build-essential"
 command -v pkg-config >/dev/null 2>&1 || die "pkg-config not found — install: apt install pkg-config"
-# cairo's fonts, PNG and PDF/PostScript code use the system FreeType, fontconfig, libpng and zlib.
-pkg-config --exists 'freetype2 >= 26.1.20' 'fontconfig >= 2.13.0' 'libpng >= 1.4.0' zlib || \
-    die "FreeType 2.13.2+, fontconfig, libpng or zlib development files missing — install: apt install libfreetype-dev libfontconfig-dev libpng-dev zlib1g-dev"
+# The module links the system's cairo, which brings its own FreeType, fontconfig, libpng and pixman.
+pkg-config --exists 'cairo >= 1.18.0' cairo-png cairo-ft cairo-pdf cairo-ps cairo-svg cairo-script cairo-tee || \
+    die "cairo 1.18.0+ development files missing — install: apt install libcairo2-dev"
 
 PHP_BIN_REAL="$(php -r 'echo PHP_BINARY;' 2>/dev/null)"
 PHP_BIN_DIR="$(dirname "$PHP_BIN_REAL")"
@@ -167,7 +167,7 @@ if ! "$PHP_BIN_REAL" build/gen_stub.php stubs >>"$LOG_FILE" 2>&1; then
     show_failure_logs
     die "gen_stub.php failed. See ${LOG_FILE}."
 fi
-# cairo 1.18.6 and pixman 0.46.4 are vendored under lib/ and compiled into the module.
+# The module links the system's cairo, checked above.
 if ! ./configure --enable-cairo ${CAIRO_CONFIGURE:-} "--with-php-config=${RESOLVED_PHP_CONFIG}" >>"$LOG_FILE" 2>&1; then
     show_failure_logs
     die "configure failed. See ${LOG_FILE}."

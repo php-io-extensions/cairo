@@ -15,7 +15,7 @@
 set -Eeuo pipefail
 
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
-SOURCES=(config.m4 php_cairo.h src stubs lib)
+SOURCES=(config.m4 php_cairo.h src stubs)
 INI_NAME="30-cairo.ini"
 
 die() { printf '✖ %s\n' "$*" >&2; exit 1; }

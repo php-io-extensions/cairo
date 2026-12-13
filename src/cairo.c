@@ -1,6 +1,6 @@
 /*
- * cairo: 1:1 bindings of cairo 1.18.6, compiled into the extension with pixman 0.46.4 as its image
- * backend. Functions, handles, structs and constants keep their C names.
+ * cairo: 1:1 bindings of the system's cairo, 1.18.0 or newer. Functions, handles, structs and
+ * constants keep their C names.
  */
 
 #include "runtime.h"
@@ -73,9 +73,8 @@ PHP_MINFO_FUNCTION(cairo)
 	php_info_print_table_start();
 	php_info_print_table_row(2, "cairo support", "enabled");
 	php_info_print_table_row(2, "Version", PHP_CAIRO_VERSION);
-	php_info_print_table_row(2, "cairo version", cairo_version_string());
-	php_info_print_table_row(2, "cairo commit", PHP_CAIRO_UPSTREAM_COMMIT);
-	php_info_print_table_row(2, "pixman commit", PHP_CAIRO_PIXMAN_UPSTREAM_COMMIT);
+	php_info_print_table_row(2, "cairo headers", CAIRO_VERSION_STRING);
+	php_info_print_table_row(2, "cairo library", cairo_version_string());
 	php_info_print_table_end();
 }
 

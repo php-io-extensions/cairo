@@ -2,7 +2,7 @@
 
 <h1>ext-cairo</h1>
 
-<h3>cairo 1.18.6 bound 1:1 into PHP 8.4+, with cairo and pixman compiled in</h3>
+<h3>cairo 1.18 bound 1:1 into PHP 8.4+, linking the system cairo</h3>
 
 
 [![CI](https://img.shields.io/github/actions/workflow/status/php-io-extensions/cairo/ci.yml?style=flat-square&label=CI)](https://github.com/php-io-extensions/cairo/actions/workflows/ci.yml)
@@ -18,7 +18,7 @@ Drawing vector graphics well takes more than filling shapes. Curves need the rig
 
 <b>cairo</b> is the C library that does all of this, and GTK, Firefox, Inkscape and Poppler draw with it. It gives you one drawing model over many targets: image surfaces backed by pixman, recording surfaces you can replay, and PDF, PostScript, SVG and script output. It brings FreeType and fontconfig fonts, user fonts you draw yourself, and PNG in and out.
 
-<b>The only problem?</b> PHP can't reach it. This extension binds every public function of cairo's core, PDF, PostScript, SVG, script, tee and FreeType headers one to one, under the C names. cairo and pixman are compiled into the module from unchanged copies of the upstream tags, so a system libcairo is never involved. Structs are typed classes. Contexts, surfaces, patterns and fonts are objects holding one cairo reference. Callbacks are PHP callables. No defaults, no composites, no opinions: what cairo documents is what you call.
+<b>The only problem?</b> PHP can't reach it. This extension binds every public function of cairo's core, PDF, PostScript, SVG, script, tee and FreeType headers one to one, under the C names. It links the system cairo, 1.18.0 or newer, so a context it makes is the same object to Pango and GTK and can be handed to them by address. Structs are typed classes. Contexts, surfaces, patterns and fonts are objects holding one cairo reference. Callbacks are PHP callables. No defaults, no composites, no opinions: what cairo documents is what you call.
 
 ## Basic usage
 
@@ -49,15 +49,15 @@ echo cairo_status_to_string(cairo_surface_write_to_png($surface, 'disc.png')), "
 
 - PHP 8.4 or newer, NTS or ZTS, with `phpize` and `php-config`.
 - A C compiler and `pkg-config`.
-- FreeType, fontconfig, libpng and zlib development files. cairo and pixman themselves are compiled in.
+- cairo 1.18.0 or newer, with its development files.
 
 ```bash
 # Debian, Ubuntu, Raspberry Pi OS
-sudo apt install build-essential php8.4-dev pkg-config libfreetype-dev libfontconfig-dev libpng-dev zlib1g-dev
+sudo apt install build-essential php8.4-dev pkg-config libcairo2-dev
 
 # macOS: Xcode Command Line Tools, and Homebrew's PHP ships phpize and php-config
 xcode-select --install
-brew install pkg-config freetype fontconfig libpng
+brew install pkg-config cairo
 ```
 
 ## Installation
@@ -101,9 +101,8 @@ cairo
 
 cairo support => enabled
 Version => 0.11.0
-cairo version => 1.18.6
-cairo commit => 018b3424a10ecd37450360f21454ecf0f3007e17
-pixman commit => 9cc163c9da0fb4da430641715313d95a6ec466d9
+cairo headers => 1.18.6
+cairo library => 1.18.6
 ```
 
 ## API
@@ -149,4 +148,4 @@ See [SECURITY.md](SECURITY.md). Fonts and images are trusted input.
 
 ## License
 
-MIT for this extension. cairo is LGPL-2.1 or MPL-1.1, at your choice ([lib/cairo/COPYING](lib/cairo/COPYING)). pixman is MIT ([lib/pixman/COPYING](lib/pixman/COPYING)).
+MIT for this extension. cairo, linked from the system, is LGPL-2.1 or MPL-1.1, at your choice.

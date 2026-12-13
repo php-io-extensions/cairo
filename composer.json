@@ -24,7 +24,8 @@
     },
     "require-dev": {
         "pestphp/pest": "^4.0",
-        "ext-posi": "*"
+        "ext-posi": "*",
+        "ext-fontconfig": "*"
     },
     "suggest": {
         "ext-posi": "Only for the test suite: the drawing tests keep the pixel arrays cairo's C tests draw from in memory it allocates. The package itself does not use it."
